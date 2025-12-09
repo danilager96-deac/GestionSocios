@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="controller.CuotasController"
+      spacing="10">
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <children>
+        <Label text="Gestión de Cuotas" style="-fx-font-size:18px; -fx-font-weight:bold;"/>
+
+        <TableView fx:id="tblCuotas" prefHeight="300">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+                <TableColumn fx:id="colSocioId" text="Socio ID" prefWidth="80"/>
+                <TableColumn fx:id="colFecha" text="Fecha" prefWidth="120"/>
+                <TableColumn fx:id="colImporte" text="Importe" prefWidth="100"/>
+                <TableColumn fx:id="colPagado" text="Pagado" prefWidth="80"/>
+            </columns>
+        </TableView>
+
+        <GridPane hgap="8" vgap="8">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="15"/>
+                <ColumnConstraints percentWidth="35"/>
+                <ColumnConstraints percentWidth="15"/>
+                <ColumnConstraints percentWidth="35"/>
+            </columnConstraints>
+
+            <children>
+                <Label text="Socio ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtSocioId" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Fecha:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                <DatePicker fx:id="dpFecha" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                <Label text="Importe:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtImporte" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Pagado:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                <CheckBox fx:id="chkPagado" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+            </children>
+        </GridPane>
+
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <children>
+                <Button text="Nueva" onAction="#nuevaCuota"/>
+                <Button text="Editar" onAction="#editarCuota"/>
+                <Button text="Eliminar" onAction="#eliminarCuota"/>
+                <Button text="Marcar pagada" onAction="#marcarPagado"/>
+            </children>
+        </HBox>
+    </children>
+</VBox>
